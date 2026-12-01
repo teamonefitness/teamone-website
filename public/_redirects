@@ -1,3 +1,5 @@
 # Forwarding rules (301 = moved for good). Google passes ranking to the new address.
 /about/ /about/about-team-one-fitness/ 301
 /about /about/about-team-one-fitness/ 301
+/team-one-kids-pt-health-waiver-form/ /health-waiver-form-team-one-kids/ 301
+/team-one-kids-pt-health-waiver-form /health-waiver-form-team-one-kids/ 301
