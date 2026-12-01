@@ -203,7 +203,7 @@
         <div><label for="f-cfirst">Child's first name</label><input id="f-cfirst" name="child_first_name" required></div>
         <div><label for="f-clast">Child's last name</label><input id="f-clast" name="child_last_name" required></div>
         <div><label for="f-dob">Child's date of birth</label><input id="f-dob" name="child_date_of_birth" type="date" required></div>
-        <div><label for="f-type">Training type</label><select id="f-type" name="training_type" required><option value="" selected disabled>Choose</option><option>Personal training with Yves</option><option>Bootcamp classes</option><option>Not sure yet</option></select></div>
+        <div><label for="f-type">Training type</label><select id="f-type" name="training_type" required><option value="" selected disabled>Choose</option><option>Personal training</option><option>Bootcamp classes</option><option>Not sure yet</option></select></div>
         <div><label for="f-location">Where?</label>
           <select id="f-location" name="location" required><option value="" selected disabled>Choose</option><option data-for="pt">Botany home gym</option><option data-for="bc">Bondi (bootcamp)</option><option data-for="bc">Coogee (bootcamp)</option><option data-for="bc">Both beaches (bootcamp)</option><option data-for="pt">Somewhere else</option></select></div>
         <div><label for="f-start">Preferred start date (optional)</label><input id="f-start" name="start_date" type="date"></div>
@@ -329,7 +329,7 @@
   });
   var type = document.getElementById('f-type');
   function byType() {
-    var v = type.value, pt = v !== 'Bootcamp classes', bc = v !== 'Personal training with Yves';
+    var v = type.value, pt = v !== 'Bootcamp classes', bc = v !== 'Personal training';
     form.querySelectorAll('.pt-only').forEach(function (w) {
       w.hidden = !pt || !v; var f = w.querySelector('select, input'); f.required = pt && !!v; if (w.hidden) f.value = '';
     });
