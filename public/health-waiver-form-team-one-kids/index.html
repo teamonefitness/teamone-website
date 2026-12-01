@@ -205,7 +205,7 @@
         <div><label for="f-dob">Child's date of birth</label><input id="f-dob" name="child_date_of_birth" type="date" required></div>
         <div><label for="f-type">Training type</label><select id="f-type" name="training_type" required><option value="" selected disabled>Choose</option><option>Personal training with Yves</option><option>Bootcamp classes</option><option>Not sure yet</option></select></div>
         <div><label for="f-location">Where?</label>
-          <select id="f-location" name="location" required><option value="" selected disabled>Choose</option><option>Botany home gym</option><option>Coogee</option><option>Bondi</option><option>At our home</option><option>Other</option><option>Not sure yet</option></select></div>
+          <select id="f-location" name="location" required><option value="" selected disabled>Choose</option><option>Botany home gym</option><option>Bondi (bootcamp)</option><option>Coogee (bootcamp)</option><option>Somewhere else</option></select></div>
         <div><label for="f-start">Preferred start date (optional)</label><input id="f-start" name="start_date" type="date"></div>
         <div class="full" id="location-more" hidden><label for="f-location-more" id="location-more-label">Your address</label><input id="f-location-more" name="location_details"></div>
 
@@ -297,7 +297,7 @@
   });
   var loc = document.getElementById('f-location'), lmWrap = document.getElementById('location-more'), lmIn = document.getElementById('f-location-more'), lmLab = document.getElementById('location-more-label');
   loc.addEventListener('change', function () {
-    var q = { 'At our home': 'Your address', 'Other': 'Which place or suburb?' }[loc.value];
+    var q = { 'Somewhere else': 'Where would suit you? (place or suburb)' }[loc.value];
     lmWrap.hidden = !q; lmIn.required = !!q; if (q) { lmLab.textContent = q; } else { lmIn.value = ''; }
   });
   ['conditions', 'medication'].forEach(function (n) {
