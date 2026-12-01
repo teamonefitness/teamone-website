@@ -393,7 +393,7 @@
   markStars();
   form.querySelector('button[type=submit]').addEventListener('click', checkHealth);
   // Adds name and contact details (no health answers) to the Members Tracker sheet.
-  var SHEET_URL = '';
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyDDlUMG_jtpuM4mgqpJZeI52AqJ367mEBFtgBuOJ-yYTQcIzTVWCmEGQujt9SqJWNd/exec';
   function sendToTracker(data) {
     if (!SHEET_URL) return;
     var s = new URLSearchParams();
