@@ -360,6 +360,16 @@
   form.addEventListener('change', function () { needGoal(); markStars(); });
   form.querySelector('button[type=submit]').addEventListener('click', needGoal);
   markStars();
+  // Adds the child to the Members Tracker sheet (parent's contact details, no health answers).
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyDDlUMG_jtpuM4mgqpJZeI52AqJ367mEBFtgBuOJ-yYTQcIzTVWCmEGQujt9SqJWNd/exec';
+  function sendToTracker(data) {
+    var s = new URLSearchParams();
+    var map = { first_name: 'child_first_name', last_name: 'child_last_name', email: 'email', mobile: 'mobile', location: 'location', how_found: 'how_found', how_found_details: 'how_found_details', start_date: 'start_date' };
+    Object.keys(map).forEach(function (k) { var v = data.get(map[k]); if (v) s.append(k, v); });
+    s.append('parent', data.get('parent_first_name') + ' ' + data.get('parent_last_name'));
+    s.append('form', data.get('training_type') === 'Bootcamp classes' ? 'kids-bootcamp' : 'kids-pt');
+    fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: s }).catch(function () {});
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = form.querySelector('button');
@@ -371,6 +381,7 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d.success) { throw new Error(); }
+        sendToTracker(data);
         form.style.display = 'none';
         msg.className = 'next-step';
         msg.innerHTML = '<h3>Thanks for filling out the kids health and waiver form.</h3><p>If we haven’t already, someone from Team One will be in touch soon. You can also call or message Yves on 0424 245 578.</p>';
