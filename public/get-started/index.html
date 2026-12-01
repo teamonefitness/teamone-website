@@ -485,6 +485,17 @@
   form.addEventListener('change', function () { checkHealth(); markStars(); });
   markStars();
   form.querySelector('button[type=submit]').addEventListener('click', checkHealth);
+  // Adds name and contact details (no health answers) to the Members Tracker sheet.
+  var SHEET_URL = '';
+  function sendToTracker(data) {
+    if (!SHEET_URL) return;
+    var s = new URLSearchParams();
+    ['first_name', 'last_name', 'email', 'mobile', 'location', 'how_found', 'how_found_details', 'start_date', 'company'].forEach(function (k) {
+      var v = data.get(k); if (v) s.append(k, v);
+    });
+    s.append('form', 'get-started');
+    fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: s }).catch(function () {});
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = form.querySelector('button');
@@ -500,6 +511,7 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d.success) { throw new Error(); }
+        sendToTracker(data);
         form.style.display = 'none';
         msg.className = 'next-step';
         msg.innerHTML = '<p class="eyebrow">Step 2</p><h3>Thanks! Now buy your trial in Mindbody.</h3>' +
