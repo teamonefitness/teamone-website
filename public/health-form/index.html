@@ -400,7 +400,7 @@
     ['first_name', 'last_name', 'email', 'mobile', 'location', 'how_found', 'how_found_details', 'start_date', 'company'].forEach(function (k) {
       var v = data.get(k); if (v) s.append(k, v);
     });
-    s.append('form', 'health-form');
+    s.append('form', 'get-started');
     fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: s }).catch(function () {});
   }
   form.addEventListener('submit', function (e) {
