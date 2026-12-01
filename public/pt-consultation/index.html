@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PRIVATE PAGE: keep this line after launch so Google never shows this page -->
+<meta name="robots" content="noindex, nofollow">
+<title>PT Consultation Notes | Team One Fitness</title>
+<meta name="description" content="Team One personal training consultation notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .page-hero { position: relative; min-height: 440px; display: flex; align-items: flex-end; color: var(--white); background: #111; overflow: hidden; }
+  .page-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .page-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.05) 100%); }
+  .page-hero .container { position: relative; z-index: 2; width: 100%; padding-top: 48px; padding-bottom: 48px; }
+  .page-hero h1 { font-size: clamp(34px, 5vw, 58px); text-transform: uppercase; line-height: 1.02; max-width: 14ch; }
+  .page-hero .sub { font-size: 18px; color: #e2e2e2; margin: 14px 0 22px; max-width: 46ch; }
+  .both { margin: 0 0 20px; font-size: 16px; }
+  .both a { color: var(--orange); font-weight: 600; text-decoration: none; }
+  .crumbs { font-size: 13px; color: #cfd2d5; margin-bottom: 14px; }
+  .crumbs a { color: #cfd2d5; text-decoration: none; }
+  .crumbs a:hover { color: var(--orange); }
+  .section { padding: 72px 0; }
+  .section.sand { background: var(--sand); }
+  .section h2 { font-size: clamp(24px, 2.8vw, 32px); margin-bottom: 16px; }
+  .lead { font-size: 17px; color: var(--body); max-width: 70ch; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .two .photo { aspect-ratio: 4/3; background: #222; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .body p:not(.eyebrow) { color: var(--body); margin: 0 0 14px; }
+  table.times { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 6px; overflow: hidden; margin: 8px 0 20px; }
+  .times th, .times td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .times th { font-family: var(--head); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #fafafa; }
+  .times td:first-child { font-weight: 600; color: var(--ink); }
+  .small { font-size: 14px; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 24px; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 24px; }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: var(--body); margin: 0; font-size: 15px; }
+  ul.ticks { padding-left: 20px; color: var(--body); margin: 0 0 20px; line-height: 1.9; }
+  .quote { font-size: 20px; line-height: 1.5; max-width: 40ch; margin: 0 0 10px; color: var(--ink); }
+  .cta { background: var(--black); color: var(--white); padding: 64px 0; }
+  .cta h2 { color: var(--white); }
+  .cta p { color: #d6d6d6; max-width: 56ch; }
+  .links-row { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
+  .faq { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq summary { cursor: pointer; font-family: var(--head); font-weight: 700; font-size: 17px; list-style: none; }
+  .faq summary::after { content: "+"; float: right; color: var(--orange); font-size: 22px; line-height: 1; }
+  .faq[open] summary::after { content: "–"; }
+  .faq p { color: var(--body); margin: 10px 0 0; }
+  @media (max-width: 780px) { .two, .cards { grid-template-columns: 1fr; gap: 28px; } .section { padding: 56px 0; } }
+  .page-hero.left::before { background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.05) 100%); }
+  a.inline { color: var(--orange); }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+  .gallery .photo { aspect-ratio: 1/1; background: #222; border-radius: 4px; overflow: hidden; }
+  @media (max-width: 780px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  .btn-ghost { background: transparent; border: 2px solid var(--white); padding: 12px 24px; margin-left: 10px; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+  .cards.four { grid-template-columns: repeat(2, 1fr); }
+  .card .tag { font-family: var(--head); font-weight: 700; font-size: 12px; color: var(--orange); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .pricebox { background: var(--white); border: 2px solid var(--orange); border-radius: 8px; padding: 28px; }
+  .pricebox .price { font-family: var(--head); font-weight: 800; font-size: 46px; color: var(--ink); line-height: 1; margin: 4px 0 10px; }
+  .pricebox .price span { font-size: 16px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+  form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  form.enquiry label { display: block; font-family: var(--head); font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+  form.enquiry .full { grid-column: 1 / -1; }
+  form.enquiry input, form.enquiry select, form.enquiry textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #cfcfcf; border-radius: 4px; background: var(--white); color: var(--ink); box-sizing: border-box; }
+  form.enquiry textarea { min-height: 120px; resize: vertical; }
+  form.enquiry input:focus, form.enquiry select:focus, form.enquiry textarea:focus { outline: 2px solid var(--orange); border-color: var(--orange); }
+  form.enquiry button { border: 0; cursor: pointer; justify-self: start; }
+  .form-msg { display: none; padding: 16px 18px; border-radius: 6px; background: #eef8ee; color: #1d5b22; margin-top: 16px; }
+  .form-msg.err { background: #fdeeee; color: #8a1f1f; }
+  .hp { position: absolute; left: -5000px; }
+  @media (max-width: 780px) { form.enquiry { grid-template-columns: 1fr; } .btn-ghost { margin: 12px 0 0; } }
+  .gallery.three { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 780px) { .gallery.three { grid-template-columns: 1fr 1fr; } }
+  .yves { display: grid; grid-template-columns: 420px 1fr; gap: 40px; align-items: center; }
+  .yves .photo { aspect-ratio: 4/5; background: #222; border-radius: 4px; overflow: hidden; }
+  @media (max-width: 780px) { .yves { grid-template-columns: 1fr; } .yves .photo { max-width: 420px; } }
+  .page-hero h1 { max-width: 16ch; }
+  ol.steps { list-style: none; padding: 0; margin: 24px 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  ol.steps li { border: 1px solid var(--line); border-radius: 6px; padding: 24px; }
+  ol.steps .num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--orange); color: var(--white); font-family: var(--head); font-weight: 800; margin-bottom: 12px; }
+  ol.steps h3 { font-size: 18px; margin-bottom: 6px; }
+  ol.steps p { color: var(--body); margin: 0; font-size: 15px; }
+  form.enquiry h3 { font-size: 19px; margin: 18px 0 0; padding-top: 18px; border-top: 1px solid #ddd; }
+  form.enquiry h3:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-family: var(--head); font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 10px; }
+  .checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 20px; }
+  form.enquiry .checks label, form.enquiry .yn label, form.enquiry label.agree { font-family: var(--text); font-weight: 500; font-size: 15px; color: var(--body); display: flex; gap: 8px; align-items: flex-start; margin: 0; }
+  form.enquiry input[type=checkbox], form.enquiry input[type=radio] { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--orange); }
+  .yn { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+  .yn > span { font-family: var(--head); font-weight: 600; font-size: 14px; color: var(--ink); flex: 1 1 100%; }
+  .waiver { background: var(--white); border: 1px solid #ddd; border-radius: 4px; padding: 18px 20px; max-height: 320px; overflow-y: auto; font-size: 14px; color: var(--body); }
+  .waiver h4 { font-size: 15px; margin: 14px 0 6px; }
+  .waiver p { margin: 0 0 10px; }
+  .waiver ul, .waiver ol { margin: 0 0 10px; padding-left: 20px; }
+  .waiver li { margin-bottom: 6px; }
+  form.enquiry .star { color: #d64545; font-weight: 700; margin-left: 3px; }
+  .privacy { font-size: 14px; color: var(--body); margin: 0; }
+  .next-step { background: var(--white); border: 2px solid var(--orange); border-radius: 8px; padding: 28px; margin-top: 18px; }
+  .next-step h3 { font-size: 22px; margin-bottom: 8px; }
+  .next-step p { color: var(--body); }
+  @media (max-width: 780px) { ol.steps, .checks { grid-template-columns: 1fr; } }
+  /* 2026-10-28 refresh to match the home page */
+  .page-hero { align-items: center; }
+  .page-hero > img { transform: scale(1.04); animation: heroZoom 14s ease-out forwards; }
+  @keyframes heroZoom { to { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .page-hero > img { animation: none; transform: none; } }
+  .page-hero::before { background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0.15) 100%); }
+  .page-hero .container { padding-top: 56px; padding-bottom: 56px; }
+  .page-hero h1 { font-size: clamp(36px, 5.4vw, 64px); line-height: 1; }
+  .page-hero .sub { font-size: 19px; margin: 18px 0 0; }
+  .section { padding: 72px 0 88px; }
+  #form form.enquiry > div:not(.full):not([hidden]) { display: flex; flex-direction: column; justify-content: flex-end; }
+  #form form.enquiry { background: var(--white); border-radius: 10px; border-top: 4px solid var(--orange); padding: 32px; box-shadow: 0 14px 40px rgba(0,0,0,0.07); }
+  @media (max-width: 780px) { .section { padding: 56px 0 64px; } #form form.enquiry { padding: 22px 18px; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><img src="/assets/logo-black.png" alt="Team One" width="171" height="162"></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <div class="nav-drop">
+        <a href="/training/">Training</a>
+        <div class="drop">
+          <a href="/training/bootcamp-fitness-training/">Bootcamp</a>
+          <a href="/training/personal-training/">Personal Training</a>
+          <a href="/4-week-weight-loss-challenge/">4 Week Shred</a>
+          <a href="/the-rapid-shred/">Rapid Shred</a>
+          <a href="/training/corporate-fitness-training/">Corporate Fitness</a>
+        </div>
+      </div>
+      <a href="https://clients.mindbodyonline.com/classic/ws?studioid=188148&amp;stype=-7&amp;sView=week">Timetable</a>
+      <a href="/sign-up/">Prices</a>
+      <a href="/locations/">Locations</a>
+      <a href="/about/about-team-one-fitness/">About</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <a class="btn header-cta" href="/get-started/">Start your 7-day trial</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main (mobile)">
+        <a href="/">Home</a>
+        <a href="/training/">Training</a>
+        <a class="sub" href="/training/bootcamp-fitness-training/">Bootcamp</a>
+        <a class="sub" href="/training/personal-training/">Personal Training</a>
+        <a class="sub" href="/4-week-weight-loss-challenge/">4 Week Shred</a>
+        <a class="sub" href="/the-rapid-shred/">Rapid Shred</a>
+        <a class="sub" href="/training/corporate-fitness-training/">Corporate Fitness</a>
+        <a href="https://clients.mindbodyonline.com/classic/ws?studioid=188148&amp;stype=-7&amp;sView=week">Timetable</a>
+        <a href="/sign-up/">Prices</a>
+        <a href="/locations/">Locations</a>
+        <a href="/about/about-team-one-fitness/">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/contact/">Contact</a>
+        <a href="/get-started/">Start your 7-day trial</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero" style="min-height:300px">
+    <img src="/assets/photos/bondi-silhouettes-hd-1920.webp" srcset="/assets/photos/bondi-silhouettes-hd-960.webp 960w, /assets/photos/bondi-silhouettes-hd-1920.webp 1920w" sizes="100vw" alt="Team One members waving at sunrise on Bondi Beach after a session" width="1920" height="1080" fetchpriority="high" style="object-position: 50% 40%">
+    <div class="container">
+      <h1>PT consultation notes</h1>
+      <p class="sub">For Yves to fill in during a free consultation. The notes go to info@teamonefitness.com.au.</p>
+    </div>
+  </section>
+
+  <section class="section sand" id="form">
+    <div class="container" style="max-width:860px">
+      <p class="lead">Private page for Team One only. The client also signs the personal training health and waiver form. Questions marked with a star (<span class="star">*</span>) must be answered.</p>
+      <form class="enquiry" id="enquiry-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="0dd69e5c-8628-410c-ae48-f17b4a4d087a">
+        <input type="hidden" name="subject" value="PT consultation notes">
+        <input type="hidden" name="from_name" value="Team One website">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+        <h3 class="full">Client</h3>
+        <div><label for="f-name">Client name</label><input id="f-name" name="client_name" required></div>
+        <div><label for="f-date">Date</label><input id="f-date" name="consultation_date" type="date" required></div>
+        <div><label for="f-email">Client email (optional)</label><input id="f-email" name="client_email" type="email"></div>
+        <div><label for="f-phone">Client mobile (optional)</label><input id="f-phone" name="client_phone" type="tel"></div>
+
+        <h3 class="full">Why personal training?</h3>
+        <div class="full"><label for="f-why">In their own words</label><textarea id="f-why" name="why_personal_training" required></textarea></div>
+
+        <h3 class="full">Training history</h3>
+        <div><label for="f-len">Usual session length</label><select id="f-len" name="usual_session_length"><option value="" selected>Choose</option><option>None at the moment</option><option>Up to 30 min</option><option>30 to 60 min</option><option>60 to 90 min</option><option>90+ min</option></select></div>
+        <div><label for="f-act">Activity during the day</label><select id="f-act" name="daily_activity"><option value="" selected>Choose</option><option>Low</option><option>Medium</option><option>High</option></select></div>
+        <div class="full"><label for="f-past">Past training, sports, and what worked or didn't</label><textarea id="f-past" name="past_training"></textarea></div>
+
+        <h3 class="full">Health follow-up</h3>
+        <div><label for="f-smoke">Smoking or vaping (how much)</label><input id="f-smoke" name="smoking"></div>
+        <div><label for="f-med">Medication</label><input id="f-med" name="medication"></div>
+        <div class="full"><label for="f-rel">Relative with heart problems (who, at what age)</label><input id="f-rel" name="relative_heart"></div>
+        <div class="full"><label for="f-hosp">Hospital stay (reason)</label><input id="f-hosp" name="hospital"></div>
+        <div class="full"><label for="f-inj">Injuries and limitations</label><textarea id="f-inj" name="injuries"></textarea></div>
+
+        <h3 class="full">Goals</h3>
+        <div class="full"><label for="f-goals">Main goals, in their own words</label><textarea id="f-goals" name="goals" required></textarea></div>
+        <div><label for="f-kg">Weight to lose or gain (kg)</label><input id="f-kg" name="weight_target"></div>
+        <div><label for="f-event">Event and date</label><input id="f-event" name="event"></div>
+
+        <h3 class="full">Measurements (optional)</h3>
+        <div><label for="f-w">Weight (kg)</label><input id="f-w" name="weight"></div>
+        <div><label for="f-waist">Waist (cm)</label><input id="f-waist" name="waist"></div>
+
+        <h3 class="full">Plan</h3>
+        <div><label for="f-loc">Location</label><select id="f-loc" name="location"><option value="" selected>Choose</option><option>Botany home gym</option><option>Coogee</option><option>Bondi</option><option>Client's home</option><option>Other</option></select></div>
+        <div><label for="f-type">Training</label><select id="f-type" name="training"><option value="" selected>Choose</option><option>One-on-one</option><option>With a friend</option><option>Small group (up to 4)</option><option>Kids</option></select></div>
+        <div><label for="f-spw">Sessions per week</label><input id="f-spw" name="sessions_per_week"></div>
+        <div><label for="f-times">Days and times</label><input id="f-times" name="days_and_times"></div>
+        <div><label for="f-start">Start date</label><input id="f-start" name="start_date" type="date"></div>
+        <div><label for="f-price">Price agreed</label><input id="f-price" name="price_agreed" placeholder="For example: $110 per session"></div>
+        <div class="full"><label for="f-notes">Notes</label><textarea id="f-notes" name="notes"></textarea></div>
+
+        <div class="full"><button class="btn" type="submit">Send notes</button></div>
+      </form>
+      <div class="form-msg" id="form-msg" role="status"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="grid">
+      <a class="logo" href="/"><img src="/assets/logo-black.png" alt="Team One" width="171" height="162" style="height:80px;width:auto"></a>
+      <div class="links">
+        <a href="/training/">Training</a>
+        <a href="https://clients.mindbodyonline.com/classic/ws?studioid=188148&amp;stype=-7&amp;sView=week">Timetable</a>
+        <a href="/sign-up/">Prices</a>
+        <a href="/locations/">Locations</a>
+        <a href="/about/about-team-one-fitness/">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/contact/">Contact</a>
+        <a href="/referral-program/">Refer a friend</a>
+        <a href="/frequently-asked-questions/">FAQ</a>
+        <a href="/terms-and-conditions/">Terms</a>
+      </div>
+      <div class="contact">
+        <a href="tel:+61424245578">0424 245 578</a>
+        <a href="mailto:info@teamonefitness.com.au">info@teamonefitness.com.au</a>
+        <a href="https://www.instagram.com/teamonefitness/">Instagram</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span data-year>2026</span> Team One Fitness</span>
+      <span>Bondi · Coogee · Sydney</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  var form = document.getElementById('enquiry-form'), msg = document.getElementById('form-msg');
+  var d = new Date();
+  document.getElementById('f-date').value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  function markStars() {
+    form.querySelectorAll('[required]').forEach(function (f) {
+      var l = form.querySelector('label[for="' + f.id + '"]');
+      if (l && !l.querySelector('.star')) { var s = document.createElement('span'); s.className = 'star'; s.textContent = '*'; s.setAttribute('aria-hidden', 'true'); l.appendChild(s); }
+    });
+  }
+  markStars();
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    var data = new FormData(form);
+    data.set('subject', 'PT consultation notes: ' + data.get('client_name'));
+    fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) { throw new Error(); }
+        form.style.display = 'none';
+        msg.className = 'next-step';
+        msg.innerHTML = '<h3>Notes sent.</h3><p>They are on their way to info@teamonefitness.com.au. <a class="inline" href="">Start a new consultation</a></p>';
+        msg.style.display = 'block';
+        msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Send notes'; msg.className = 'form-msg err'; msg.textContent = 'Sorry, something went wrong. Please try again. Your notes are still on the page.'; msg.style.display = 'block'; });
+  });
+})();
+</script>
+
+<script src="/assets/years.js" defer></script>
+</body>
+</html>
