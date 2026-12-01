@@ -344,7 +344,7 @@ FOOTER = """<footer class="site-footer">
       </div>
     </div>
     <div class="bottom">
-      <span>© 2026 Team One Fitness</span>
+      <span>© <span data-year>2026</span> Team One Fitness</span>
       <span>Bondi · Coogee · Sydney</span>
     </div>
   </div>
@@ -493,6 +493,7 @@ def page(title, desc, path, og_type, jsonld, main, image="/assets/photos/hero-bo
 
 {FOOTER}
 
+<script src="/assets/years.js" defer></script>
 </body>
 </html>
 """
