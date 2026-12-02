@@ -79,3 +79,11 @@ p { margin: 0; }
 .main-nav { align-items: center; }
 .nav-drop { display: flex; align-items: center; }
 .nav-drop > a::after { transform: translateY(-2px) rotate(45deg); }
+/* Small phones: keep the class times table inside the screen */
+@media (max-width: 420px) { table.times th, table.times td { padding: 10px 8px; font-size: 14px; } table.times th { font-size: 12px; letter-spacing: 0.02em; } table.times .slot { display: block; width: max-content; font-size: 13px; padding: 3px 6px; margin: 2px 0; } }
+/* Grid columns may shrink below their content's natural width (stops sideways scrolling on phones) */
+main .container > * { min-width: 0; }
+/* Long web addresses in blog posts wrap instead of pushing the page sideways */
+.article .body { overflow-wrap: anywhere; }
+/* Phones: give stand-alone arrow links and breadcrumbs a bigger tap area */
+@media (max-width: 780px) { main a.link, main a.go, main .crumbs a { display: inline-block; padding-top: 6px; padding-bottom: 6px; } }

@@ -367,15 +367,22 @@
 </main>
 
 <script>
-  document.querySelectorAll('.review blockquote.clamp').forEach(function (q) {
+  // "Read more" only shows when a review is actually cut off. Checked again once fonts load and on resize.
+  var clamps = document.querySelectorAll('.review blockquote.clamp');
+  function checkClamps() {
+    clamps.forEach(function (q) { if (!q.classList.contains('open')) q.nextElementSibling.hidden = q.scrollHeight <= q.clientHeight + 2; });
+  }
+  clamps.forEach(function (q) {
     var b = q.nextElementSibling;
-    if (q.scrollHeight <= q.clientHeight + 2) { b.hidden = true; return; }
     b.addEventListener('click', function () {
       var open = q.classList.toggle('open');
       b.textContent = open ? 'Show less' : 'Read more';
       b.setAttribute('aria-expanded', open);
     });
   });
+  checkClamps();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(checkClamps);
+  window.addEventListener('resize', checkClamps);
 </script>
 
 <footer class="site-footer">
