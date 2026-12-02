@@ -53,10 +53,13 @@ p { margin: 0; }
 
 /* Footer */
 .site-footer { background: var(--black); color: #cfd2d5; padding: 48px 0 28px; }
-.site-footer .grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; margin-bottom: 32px; }
+.site-footer .grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 32px 24px; margin-bottom: 32px; }
+.site-footer .brand { display: flex; flex-direction: column; gap: 18px; }
+.site-footer .fhead { font-family: var(--head); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); margin: 0 0 4px; }
+@media (max-width: 860px) { .site-footer .grid { grid-template-columns: 1fr 1fr; } .site-footer .brand { grid-column: 1 / -1; } }
 .site-footer .wordmark { color: var(--white); }
 .site-footer .wordmark-sub { color: #8a8f94; }
-.site-footer .links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; }
+.site-footer .links { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .site-footer a { color: #cfd2d5; text-decoration: none; }
 .site-footer a:hover { color: var(--orange); }
 .site-footer .contact { font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
