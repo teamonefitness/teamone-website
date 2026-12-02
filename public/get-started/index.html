@@ -224,8 +224,8 @@
     <img src="/assets/photos/bondi-silhouettes-hd-1920.webp" srcset="/assets/photos/bondi-silhouettes-hd-960.webp 960w, /assets/photos/bondi-silhouettes-hd-1920.webp 1920w" sizes="100vw" alt="Team One members waving at sunrise on Bondi Beach after a session" width="1920" height="1080" fetchpriority="high" style="object-position: 50% 40%">
     <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Get Started</nav>
-      <h1>Get Started</h1>
-      <p class="sub">Try a full week of outdoor bootcamp at Bondi and Coogee for just $15. Come to as many classes as you like.</p>
+      <h1 id="gs-h1">Get Started</h1>
+      <p class="sub" id="gs-sub">Try a full week of outdoor bootcamp at Bondi and Coogee for just $15. Come to as many classes as you like.</p>
       <div class="btn-row"><a class="btn" href="#form">Start your 7-day trial</a><a class="btn btn-ghost" href="/sign-up/">See prices</a></div>
       <p class="trust"><span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span> 5-star reviews on Google</span><span>Since 2012</span><span>All fitness levels</span></p>
     </div>
@@ -248,10 +248,10 @@
       <h2>Three simple steps.</h2>
       <ol class="steps">
         <li><span class="num">1</span><h3>Fill in the form</h3><p>Complete the health and waiver form below. It takes about 5 minutes.</p></li>
-        <li><span class="num">2</span><h3>Buy the trial in Mindbody</h3><p>Log in or create your free Mindbody account, then buy the $15 7-day trial.</p></li>
-        <li><span class="num">3</span><h3>Book your classes</h3><p>Reserve your first class in the <a class="inline" href="https://get.mndbdy.ly/s1ud/urRZJo8ovs">Mindbody app</a> or on our timetable. Your 7 days start from your first class.</p></li>
+        <li><span class="num">2</span><h3 id="gs-s2h">Buy the trial in Mindbody</h3><p id="gs-s2">Log in or create your free Mindbody account, then buy the $15 7-day trial.</p></li>
+        <li><span class="num">3</span><h3>Book your classes</h3><p id="gs-s3">Reserve your first class in the <a class="inline" href="https://get.mndbdy.ly/s1ud/urRZJo8ovs">Mindbody app</a> or on our timetable. Your 7 days start from your first class.</p></li>
       </ol>
-      <p class="small">Your trial runs for 7 days from your first class and is for new members only. <a class="inline" href="/sign-up/">See our memberships and prices →</a></p>
+      <p class="small" id="gs-small">Your trial runs for 7 days from your first class and is for new members only. <a class="inline" href="/sign-up/">See our memberships and prices →</a></p>
     </div>
   </section>
 
@@ -485,6 +485,28 @@
   form.addEventListener('change', function () { checkHealth(); markStars(); });
   markStars();
   form.querySelector('button[type=submit]').addEventListener('click', checkHealth);
+  // Special offers: /get-started/?special=easter or ?special=spring (linked from the special pages).
+  // Changes the wording, tags the email subject, records the special in the tracker, and sends them to the special in Mindbody.
+  var SPECIALS = {
+    spring: { name: 'Bootcamp Spring Special', url: 'https://clients.mindbodyonline.com/classic/ws?studioid=188148&stype=41&sTG=22&prodId=10257' },
+    easter: { name: 'Bootcamp Easter Special', url: 'https://clients.mindbodyonline.com/classic/ws?studioid=188148&stype=41&sTG=22&prodId=10257' }
+  };
+  var specialKey = (new URLSearchParams(location.search).get('special') || '').toLowerCase();
+  var special = SPECIALS[specialKey];
+  if (special) {
+    TRIAL_URL = special.url;
+    form.querySelector('input[name="subject"]').value = 'New ' + special.name + ' health and waiver form from the Team One website';
+    var tag = document.createElement('input'); tag.type = 'hidden'; tag.name = 'special'; tag.value = special.name; form.appendChild(tag);
+    var setText = function (id, t) { var el = document.getElementById(id); if (el) el.textContent = t; };
+    setText('gs-h1', special.name);
+    setText('gs-sub', '3 weeks of unlimited bootcamp at Bondi and Coogee for $49. Fill in the form below, then buy the special in Mindbody.');
+    setText('gs-s2h', 'Buy the special in Mindbody');
+    setText('gs-s2', 'Log in or create your free Mindbody account, then buy the ' + special.name + '.');
+    setText('gs-s3', 'Reserve your first class in the Mindbody app or on our timetable.');
+    setText('gs-small', 'For new customers only. Start your 3 weeks within 2 weeks of buying.');
+    document.querySelectorAll('.page-hero .btn-row, .glance').forEach(function (el) { el.hidden = true; });
+    document.title = special.name + ' | Health and waiver form | Team One Fitness';
+  }
   // Adds name and contact details (no health answers) to the Members Tracker sheet.
   var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyDDlUMG_jtpuM4mgqpJZeI52AqJ367mEBFtgBuOJ-yYTQcIzTVWCmEGQujt9SqJWNd/exec';
   function sendToTracker(data) {
@@ -493,7 +515,7 @@
     ['first_name', 'last_name', 'email', 'mobile', 'location', 'how_found', 'how_found_details', 'start_date', 'company'].forEach(function (k) {
       var v = data.get(k); if (v) s.append(k, v);
     });
-    s.append('form', 'get-started');
+    if (special) { s.append('form', 'special'); s.append('special', specialKey); } else { s.append('form', 'get-started'); }
     fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: s }).catch(function () {});
   }
   form.addEventListener('submit', function (e) {
@@ -514,8 +536,12 @@
         sendToTracker(data);
         form.style.display = 'none';
         msg.className = 'next-step';
-        msg.innerHTML = '<p class="eyebrow">Step 2</p><h3>Thanks! Now buy your trial in Mindbody.</h3>' +
-          '<p>We’ve received your form. Next, log in or create your Mindbody account and buy the $15 7-day trial. Then book your first class in the Mindbody app. Your 7 days start from your first class.</p>' +
+        msg.innerHTML = special
+          ? '<p class="eyebrow">Step 2</p><h3>Thanks! Now buy the special in Mindbody.</h3>' +
+            '<p>We’ve received your form. Next, log in or create your Mindbody account and buy the ' + special.name + '. Then book your first class in the Mindbody app.</p>'
+          : '<p class="eyebrow">Step 2</p><h3>Thanks! Now buy your trial in Mindbody.</h3>' +
+            '<p>We’ve received your form. Next, log in or create your Mindbody account and buy the $15 7-day trial. Then book your first class in the Mindbody app. Your 7 days start from your first class.</p>';
+        msg.innerHTML +=
           '<a class="btn" href="' + TRIAL_URL + '">Go to Mindbody</a>';
         msg.style.display = 'block';
         msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
