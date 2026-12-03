@@ -56,6 +56,7 @@
   .section.sand { background: var(--sand); }
   .section h2 { font-size: clamp(24px, 2.8vw, 32px); margin-bottom: 16px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  @media (max-width: 780px) { #how-yves-trains .photo { order: 2; } }
   .two .photo { aspect-ratio: 4/3; background: #222; position: relative; border-radius: 4px; overflow: hidden; }
   .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .body p:not(.eyebrow) { color: var(--body); margin: 0 0 14px; }
@@ -241,7 +242,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="how-yves-trains">
     <div class="container two">
       <div class="photo"><img src="/assets/photos/bondi-group-jump-close-800.webp" srcset="/assets/photos/bondi-group-jump-close-560.webp 560w, /assets/photos/bondi-group-jump-close-800.webp 800w" sizes="(max-width: 780px) 100vw, 560px" alt="Yves jumping above a smiling group of Team One members at Bondi Beach" width="800" height="600" loading="lazy"></div>
       <div class="body">
