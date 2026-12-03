@@ -515,6 +515,7 @@ def page(title, desc, path, og_type, jsonld, main, image="/assets/photos/hero-bo
 {FOOTER}
 
 <script src="/assets/years.js" defer></script>
+<div class="mobile-cta"><span><strong>7 days for $15</strong>No lock-in contract</span><a class="btn" href="/get-started/">Start your trial</a></div>
 </body>
 </html>
 """

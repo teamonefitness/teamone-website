@@ -85,6 +85,18 @@
   .merch b { font-weight: 600; color: var(--ink); }
   @media (max-width: 1020px) { .offer-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .offer-grid { grid-template-columns: 1fr; } }
+  .price-line { text-align: center; margin: 22px 0 0; font-size: 16px; color: var(--ink); }
+  .facts .price-line strong { display: inline; font-size: inherit; margin: 0; }
+  .price-line a { color: var(--orange); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .price-line a:hover { text-decoration: underline; }
+  @media (max-width: 560px) {
+    .offer-grid { gap: 14px; }
+    .offer-card { flex-direction: row; }
+    .offer-card .pic { width: 112px; flex: none; aspect-ratio: auto; }
+    .offer-card .txt { padding: 16px 16px 16px; }
+    .offer-card h3 { font-size: 17px; margin-bottom: 4px; }
+    .offer-card p { font-size: 14px; margin-bottom: 10px; }
+  }
 
   .split { background: var(--sand); padding: 88px 0; }
   .split .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center; }
@@ -234,6 +246,7 @@
         <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>45-minute classes</strong><small>For all fitness levels</small></div></div>
         <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>$15 for 7 days</strong><small>Try it with no lock-in contract</small></div></div>
       </div>
+      <p class="price-line">Memberships from <strong>$49 a week</strong> · No lock-in contracts · <a href="/sign-up/">See all prices →</a></p>
     </div>
   </section>
 
@@ -436,5 +449,6 @@
 </footer>
 
 <script src="/assets/years.js" defer></script>
+<div class="mobile-cta"><span><strong>7 days for $15</strong>No lock-in contract</span><a class="btn" href="/get-started/">Start your trial</a></div>
 </body>
 </html>
