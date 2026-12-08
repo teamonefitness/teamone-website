@@ -418,8 +418,11 @@
             <option>Regular weekly classes</option><option>A one-off session</option><option>Team-building activity</option><option>Not sure yet</option>
           </select></div>
         <div><label for="f-size">Number of people (approx.)</label><input id="f-size" name="team_size" inputmode="numeric"></div>
+        <div class="full" id="when-date"><label for="f-date">Preferred date</label><input id="f-date" name="preferred_date" type="date"></div>
+        <fieldset class="full checks" id="when-days"><legend>Which days suit your team? (tick any)</legend><label class="check"><input type="checkbox" class="wd" value="Monday"> Monday</label><label class="check"><input type="checkbox" class="wd" value="Tuesday"> Tuesday</label><label class="check"><input type="checkbox" class="wd" value="Wednesday"> Wednesday</label><label class="check"><input type="checkbox" class="wd" value="Thursday"> Thursday</label><label class="check"><input type="checkbox" class="wd" value="Friday"> Friday</label></fieldset>
+        <fieldset class="full checks" id="when-times"><legend>What time of day? (tick any)</legend><label class="check"><input type="checkbox" class="wt" value="Morning"> Morning</label><label class="check"><input type="checkbox" class="wt" value="Lunchtime"> Lunchtime</label><label class="check"><input type="checkbox" class="wt" value="After work"> After work</label></fieldset>
         <fieldset class="full checks"><legend>What kind of training are you after? (tick any)</legend><label class="check"><input type="checkbox" class="tt" value="Hybrid"> Hybrid</label><label class="check"><input type="checkbox" class="tt" value="Strength &amp; Burn"> Strength &amp; Burn</label><label class="check"><input type="checkbox" class="tt" value="Box Fit"> Box Fit</label><label class="check"><input type="checkbox" class="tt" value="Legs, Bums &amp; Tums"> Legs, Bums &amp; Tums</label><label class="check"><input type="checkbox" class="tt" value="Stretching"> Stretching</label><label class="check"><input type="checkbox" class="tt" value="Not sure yet"> Not sure yet</label></fieldset>
-        <div class="full"><label for="f-message">Anything else? (optional)</label><textarea id="f-message" name="message" placeholder="Where is your office, and what days or times suit your team?"></textarea></div>
+        <div class="full"><label for="f-message">Anything else? (optional)</label><textarea id="f-message" name="message" placeholder="Where is your office? Anything else we should know?"></textarea></div>
         <div class="full"><button class="btn" type="submit">Send enquiry</button></div>
       </form>
       <p class="form-msg" id="form-msg" role="status"></p>
@@ -501,6 +504,13 @@
 <script>
 (function () {
   var form = document.getElementById('enquiry-form'), msg = document.getElementById('form-msg');
+  function whenFields() {
+    var one = /one-off|Team-building/.test(form.session_type.value);
+    document.getElementById('when-date').style.display = one ? '' : 'none';
+    document.getElementById('when-days').style.display = one ? 'none' : '';
+    document.getElementById('when-times').style.display = one ? 'none' : '';
+  }
+  form.session_type.addEventListener('change', whenFields); whenFields();
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = form.querySelector('button');
@@ -510,6 +520,16 @@
     var fd = new FormData(form), picked = [];
     form.querySelectorAll('input.tt:checked').forEach(function (c) { picked.push(c.value); });
     fd.append('training_type', picked.length ? picked.join(', ') : 'Not answered');
+    var one = /one-off|Team-building/.test(form.session_type.value);
+    if (one) { fd.delete('preferred_date'); fd.append('preferred_date', form.preferred_date.value || 'Not answered'); }
+    else {
+      fd.delete('preferred_date');
+      var d = [], t = [];
+      form.querySelectorAll('input.wd:checked').forEach(function (c) { d.push(c.value); });
+      form.querySelectorAll('input.wt:checked').forEach(function (c) { t.push(c.value); });
+      fd.append('preferred_days', d.length ? d.join(', ') : 'Not answered');
+      fd.append('preferred_times', t.length ? t.join(', ') : 'Not answered');
+    }
     fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
       .then(function (r) { return r.json(); })
       .then(function (d) {
