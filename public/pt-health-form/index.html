@@ -422,6 +422,37 @@
   form.querySelector('button[type=submit]').addEventListener('click', checkHealth);
   // Adds name and contact details (no health answers) to the Members Tracker sheet.
   var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyDDlUMG_jtpuM4mgqpJZeI52AqJ367mEBFtgBuOJ-yYTQcIzTVWCmEGQujt9SqJWNd/exec';
+  // A full copy of the signed form (questions, answers and waiver text), saved as a PDF in Yves's private Drive.
+  function waiverRecord(form) {
+    var rows = [], done = {};
+    function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').replace(/\s*\*$/, '').trim() : ''; }
+    form.querySelectorAll('h3, input, select, textarea').forEach(function (el) {
+      if (el.tagName === 'H3') { if (!el.closest('#waiver')) rows.push(['#', txt(el)]); return; }
+      var n = el.name;
+      if (!n || done[n] || n === 'botcheck' || n === 'access_key' || n === 'subject' || n === 'from_name') return;
+      if (el.type === 'hidden' || el.type === 'submit' || el.type === 'button') return;
+      if (el.closest('[hidden]') || el.offsetParent === null && el.type !== 'radio' && el.type !== 'checkbox') return;
+      done[n] = 1;
+      var q, v;
+      if (el.type === 'radio' || el.type === 'checkbox') {
+        var group = form.querySelectorAll('[name="' + n + '"]');
+        var box = el.closest('fieldset'), yn = el.closest('.yn');
+        if (group.length === 1 && !box && !yn) { q = txt(el.closest('label')); v = el.checked ? 'Yes' : 'No'; }
+        else {
+          q = box ? txt(box.querySelector('legend')) : yn ? txt(yn.querySelector('span')) : n;
+          v = Array.prototype.filter.call(group, function (g) { return g.checked; }).map(function (g) { return g.value; }).join(', ');
+        }
+      } else {
+        q = el.labels && el.labels.length ? txt(el.labels[0]) : n;
+        v = el.value;
+        if (el.type === 'date' && v) { var d = v.split('-'); v = d[2] + '/' + d[1] + '/' + d[0]; }
+      }
+      if (!v && !el.required) return;
+      rows.push([q, v || 'Not answered']);
+    });
+    var w = document.getElementById('waiver');
+    return JSON.stringify({ rows: rows, waiver: w ? w.innerText.trim() : '' });
+  }
   function sendToTracker(data) {
     if (!SHEET_URL) return;
     var s = new URLSearchParams();
@@ -429,6 +460,7 @@
       var v = data.get(k); if (v) s.append(k, v);
     });
     s.append('form', 'pt');
+    try { s.append('record', waiverRecord(form)); } catch (x) {}
     fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: s }).catch(function () {});
   }
   form.addEventListener('submit', function (e) {
