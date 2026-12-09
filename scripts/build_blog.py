@@ -483,7 +483,6 @@ def page(title, desc, path, og_type, jsonld, main, image="/assets/photos/hero-bo
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- TEST VERSION: remove the next line on launch day -->
-<meta name="robots" content="noindex, nofollow">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{path}">

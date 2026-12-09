@@ -1,2 +1,21 @@
-/*
+# The test addresses (workers.dev) stay hidden from Google.
+# The real address (teamonefitness.com.au) is open to Google.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://teamone-website.yvesminten.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# Private pages: never in Google, on any address.
+/health-form/*
+  X-Robots-Tag: noindex, nofollow
+/pt-health-form/*
+  X-Robots-Tag: noindex, nofollow
+/corporate-health-form/*
+  X-Robots-Tag: noindex, nofollow
+/health-waiver-form-team-one-kids/*
+  X-Robots-Tag: noindex, nofollow
+/pt-consultation/*
+  X-Robots-Tag: noindex, nofollow
+/colours.html
   X-Robots-Tag: noindex, nofollow
