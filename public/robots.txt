@@ -4,6 +4,5 @@ Disallow: /pt-health-form/
 Disallow: /corporate-health-form/
 Disallow: /health-waiver-form-team-one-kids/
 Disallow: /pt-consultation/
-Disallow: /colours.html
 
 Sitemap: https://teamonefitness.com.au/sitemap.xml
