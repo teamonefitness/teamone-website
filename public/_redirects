@@ -43,6 +43,7 @@
 /portfolio/personal-training-sydney /training/personal-training/ 301
 /portfolio/personal-training-cbd-domain/ /training/personal-training/ 301
 /portfolio/personal-training-cbd-domain /training/personal-training/ 301
+/portfolio/personal-training-cbd-domain// /training/personal-training/ 301
 /portfolio-category/personal-training/ /training/personal-training/ 301
 /portfolio-category/personal-training /training/personal-training/ 301
 /portfolio/city-fitness-training/ /training/bootcamp-fitness-training/bootcamp-classes-in-domain-cbd/ 301
@@ -59,6 +60,7 @@
 /portfolio-category/bootcamp /training/bootcamp-fitness-training/ 301
 /portfolio/tug-of-war/ /training/bootcamp-fitness-training/ 301
 /portfolio/tug-of-war /training/bootcamp-fitness-training/ 301
+/portfolio/tug-of-war// /training/bootcamp-fitness-training/ 301
 /portfolio/kettlebells/ /training/bootcamp-fitness-training/ 301
 /portfolio/kettlebells /training/bootcamp-fitness-training/ 301
 /portfolio/kettlebells-on-the-sand/ /training/bootcamp-fitness-training/ 301
@@ -91,6 +93,7 @@
 /new-years-resolutions /what-are-your-new-years-resolutions/ 301
 /tough-mudder-training-2014/ /training/bootcamp-fitness-training/ 301
 /tough-mudder-training-2014 /training/bootcamp-fitness-training/ 301
+/tough-mudder-training-2014// /training/bootcamp-fitness-training/ 301
 /team-one-fitness-update/ / 301
 /team-one-fitness-update / 301
 /great-session-today/ / 301
@@ -122,3 +125,4 @@
 /tag/* /blog/ 301
 /blog/page/* /blog/ 301
 /author/* /about/about-yves-minten/ 301
+/category/:cat/page/* /category/:cat/ 301
