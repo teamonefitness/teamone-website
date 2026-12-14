@@ -117,6 +117,16 @@
   .approach .call a.tel { color: var(--orange); font-weight: 700; text-decoration: none; white-space: nowrap; }
   .approach .call .meet { display: inline-block; margin-top: 8px; }
   @media (max-width: 780px) { .approach .grid { grid-template-columns: 1fr; gap: 28px; } .approach { padding: 64px 0; } }
+  .carousel { position: relative; }
+  .carousel .track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 8px; scrollbar-width: none; }
+  .carousel .track::-webkit-scrollbar { display: none; }
+  .carousel li { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4/3; background: #222; }
+  .carousel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .carousel .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+  .carousel .prev { left: 12px; } .carousel .next { right: 12px; }
+  .carousel .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .carousel .dots span { width: 8px; height: 8px; border-radius: 50%; background: #ccc; }
+  .carousel .dots span.on { background: var(--orange); }
   .split { padding: 88px 0; }
   .split .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center; }
   .split .photo { aspect-ratio: 4/3; background: #222; border-radius: 8px; }
@@ -329,18 +339,22 @@
 
   <section class="split">
     <div class="container grid">
-      <div class="photo"><img src="/assets/photos/community-group-1200.webp" srcset="/assets/photos/community-group-640.webp 640w, /assets/photos/community-group-1200.webp 1200w" sizes="(max-width: 780px) 100vw, 580px" alt="Big group of Team One members cheering on the beach after a session" width="1200" height="900" loading="lazy"></div>
+      <div class="carousel" aria-label="Team One social photos">
+        <ul class="track"><li><img src="/assets/photos/social-beach-crew-680.webp" srcset="/assets/photos/social-beach-crew-680.webp 680w, /assets/photos/social-beach-crew-1360.webp 1360w" sizes="(max-width: 780px) 100vw, 600px" alt="Big group of smiling Team One members with the Team One flag on the beach" loading="lazy"></li><li><img src="/assets/photos/social-backyard-night-640.webp" srcset="/assets/photos/social-backyard-night-640.webp 640w, /assets/photos/social-backyard-night-1200.webp 1200w" sizes="(max-width: 780px) 100vw, 600px" alt="Team One members at an evening backyard party with fairy lights" loading="lazy"></li><li><img src="/assets/photos/social-coffee-bondi-886.webp" alt="Team One members having coffee together at a cafe after a beach session" loading="lazy"></li><li><img src="/assets/photos/social-vineyard-trip-640.webp" srcset="/assets/photos/social-vineyard-trip-640.webp 640w, /assets/photos/social-vineyard-trip-1200.webp 1200w" sizes="(max-width: 780px) 100vw, 600px" alt="Team One members on a day trip to a vineyard" loading="lazy"></li><li><img src="/assets/photos/social-park-ocean-640.webp" srcset="/assets/photos/social-park-ocean-640.webp 640w, /assets/photos/social-park-ocean-1200.webp 1200w" sizes="(max-width: 780px) 100vw, 600px" alt="Team One members at a sunny get-together by the ocean" loading="lazy"></li><li><img src="/assets/photos/group-beach-celebration-960.webp" srcset="/assets/photos/group-beach-celebration-960.webp 960w, /assets/photos/group-beach-celebration-1920.webp 1920w" sizes="(max-width: 780px) 100vw, 600px" alt="Team One members celebrating together on the beach" loading="lazy"></li><li><img src="/assets/photos/social-backyard-party-640.webp" srcset="/assets/photos/social-backyard-party-640.webp 640w, /assets/photos/social-backyard-party-1200.webp 1200w" sizes="(max-width: 780px) 100vw, 600px" alt="Big group of Team One members at a backyard party" loading="lazy"></li><li><img src="/assets/photos/social-sports-field-640.webp" srcset="/assets/photos/social-sports-field-640.webp 640w, /assets/photos/social-sports-field-1200.webp 1200w" sizes="(max-width: 780px) 100vw, 600px" alt="Team One members at a social day on a sports field" loading="lazy"></li></ul>
+        <button class="nav prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="nav next" type="button" aria-label="Next photo">›</button>
+        <div class="dots" aria-hidden="true"></div>
+      </div>
       <div>
         <p class="eyebrow">More than a workout</p>
         <h2>A community that lifts you.</h2>
-        <p class="body">Team One is where training partners become friends. Many of our members have trained with us for years, and a lot of real friendships have started on the sand at Bondi and Coogee.</p>
-        <p class="body">Expect a warm welcome, coaches who know your name, and a crew that cheers you on, whether you're brand new or have trained with us for years.</p>
+        <p class="body">Team One doesn't stop when the class ends. There's coffee after training, backyard parties, picnics and day trips away, and a lot of real friendships have started on the sand at Bondi and Coogee.</p>
         <div class="stats">
           <div><b data-years style="font-weight:inherit">14</b><span>years in Bondi &amp; Coogee</span></div>
           <div>1000+<span>people trained</span></div>
           <div>10+<span>years some members have trained with us</span></div>
         </div>
-        <a class="link" href="/about/about-yves-minten/">Meet Yves →</a>
+        <a class="link" href="/about/testimonials-2/">Hear from our members →</a>
       </div>
     </div>
   </section>
@@ -439,6 +453,17 @@
       v.setAttribute('aria-label', b.querySelector('.sr').textContent.replace('Play ', ''));
       box.appendChild(v); b.replaceWith(box); v.play();
     });
+  });
+  document.querySelectorAll('.carousel').forEach(function (c) {
+    var t = c.querySelector('.track'), n = t.children.length, d = c.querySelector('.dots');
+    for (var k = 0; k < n; k++) d.appendChild(document.createElement('span'));
+    function cur() { return Math.round(t.scrollLeft / t.clientWidth); }
+    function mark() { var i = cur(); [].forEach.call(d.children, function (e, k) { e.className = k === i ? 'on' : ''; }); }
+    function go(i) { t.scrollTo({ left: ((i + n) % n) * t.clientWidth }); }
+    c.querySelector('.prev').addEventListener('click', function () { go(cur() - 1); });
+    c.querySelector('.next').addEventListener('click', function () { go(cur() + 1); });
+    t.addEventListener('scroll', function () { window.requestAnimationFrame(mark); });
+    mark();
   });
   // "Read more" only shows when a review is actually cut off. Checked again once fonts load and on resize.
   var clamps = document.querySelectorAll('.review blockquote.clamp');
