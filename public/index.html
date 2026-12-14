@@ -56,6 +56,8 @@
   .facts { position: relative; z-index: 3; margin-top: -48px; }
   .facts .bar { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); border-radius: 8px; box-shadow: 0 14px 40px rgba(0,0,0,0.12); overflow: hidden; }
   .facts .item { display: flex; gap: 14px; align-items: flex-start; padding: 24px 22px; border-left: 1px solid var(--line); }
+  .facts a.item { text-decoration: none; color: inherit; }
+  .facts a.item:hover strong { color: var(--orange); }
   .facts .item:first-child { border-left: 0; }
   .facts svg { width: 28px; height: 28px; flex: none; color: var(--orange); margin-top: 2px; }
   .facts strong { display: block; font-family: var(--head); font-weight: 800; font-size: 17px; color: var(--ink); line-height: 1.2; }
@@ -253,9 +255,9 @@
   <section class="facts" aria-label="At a glance">
     <div class="container">
       <div class="bar">
-        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><strong>Bondi &amp; Coogee</strong><small>Two beaches, one membership</small></div></div>
-        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="14" r="5"/><path d="M12 3v3M4.2 7.2l2 2M19.8 7.2l-2 2M2 19h20"/></svg><div><strong>4 mornings a week</strong><small>Monday, Tuesday, Friday, Saturday</small></div></div>
-        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>45-minute classes</strong><small>For all fitness levels</small></div></div>
+        <a class="item" href="/training/bootcamp-fitness-training/bootcamp-classes-bondi-beach/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><strong>Bondi: Tue &amp; Sat</strong><small>Tue 6:00 &amp; 6:45am · Sat 7:15 &amp; 8:00am</small></div></a>
+        <a class="item" href="/training/bootcamp-fitness-training/bootcamp-classes-in-coogee-beach/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><strong>Coogee: Mon &amp; Fri</strong><small>Mon &amp; Fri 6:00 &amp; 6:45am</small></div></a>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>45-minute classes</strong><small>All levels · one membership, both beaches</small></div></div>
         <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>$15 for 7 days</strong><small>Try it with no lock-in contract</small></div></div>
       </div>
       <p class="price-line">Memberships from <strong>$49 a week</strong> · No lock-in contracts · <a href="/sign-up/">See all prices →</a></p>
