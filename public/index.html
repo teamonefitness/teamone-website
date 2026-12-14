@@ -122,6 +122,17 @@
   .review figcaption { margin-top: auto; font-size: 14px; color: var(--muted); }
   .review figcaption strong { color: var(--ink); font-weight: 600; }
   .reviews-sec .all { text-align: center; margin-top: 30px; }
+  .home-vid { max-width: 760px; margin: 0 auto 28px; }
+  .vid.playing::after { display: none; }
+  .vid { position: relative; display: block; width: 100%; aspect-ratio: 16/9; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #111; cursor: pointer; font: inherit; color: #fff; text-align: left; }
+  .vid img, .vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vid video { object-fit: contain; background: #000; }
+  .vid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 45%); }
+  .vid .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--orange); z-index: 1; box-shadow: 0 8px 24px rgba(0,0,0,0.35); transition: transform .2s; }
+  .vid .play::before { content: ""; position: absolute; left: 26px; top: 21px; border-style: solid; border-width: 11px 0 11px 17px; border-color: transparent transparent transparent #fff; }
+  .vid:hover .play, .vid:focus-visible .play { transform: scale(1.08); }
+  .vid .who { position: absolute; left: 16px; bottom: 12px; z-index: 1; font-family: var(--head); font-weight: 700; font-size: 17px; }
+  .vid .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (max-width: 860px) { .reviews { grid-template-columns: 1fr; } }
 
   .locations { background: #111; color: var(--white); padding: 88px 0; }
@@ -304,6 +315,7 @@
         <p class="eyebrow">Real people. Real results.</p>
         <h2>Stronger bodies. Happier lives.</h2>
       </div>
+      <div class="home-vid"><button class="vid" type="button" data-src="/assets/video/home/luca-home.mp4"><img src="/assets/video/home/luca-home.webp" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span><span class="sr">Play Luca's video</span></button></div>
       <div class="reviews">
         <figure class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="clamp">"I've been training with Yves for nearly 8 years now. His attention to your form whilst you exercise is what makes him stand out from the rest. A recent trip to the Physio confirmed this when I was showing her the exercises we do. It's also an enjoyable atmosphere to train in as well as open to all. Can't recommend him enough"</blockquote><button class="more" type="button" aria-expanded="false">Read more</button><figcaption><strong>Zak H.</strong> · Google review</figcaption></figure>
         <figure class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="clamp">"I've been training with Yves for 5 years now and have had lots of experience with group training and different trainers. Even though sessions are group and circuit style, Yves pays extra attention to tailor exercises to individual fitness level, goals and any unfortunate injuries. I also enjoy my morning sessions because of the other group members - all with different levels of fitness, but all super friendly and motivating. After a few sessions you'll feel fitter, stronger and happier!"</blockquote><button class="more" type="button" aria-expanded="false">Read more</button><figcaption><strong>JCYW</strong> · Google review</figcaption></figure>
@@ -384,6 +396,14 @@
 </main>
 
 <script>
+  document.querySelectorAll('button.vid').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var box = document.createElement('div'); box.className = 'vid playing';
+      var v = document.createElement('video'); v.src = b.getAttribute('data-src'); v.controls = true; v.playsInline = true;
+      v.setAttribute('aria-label', b.querySelector('.sr').textContent.replace('Play ', ''));
+      box.appendChild(v); b.replaceWith(box); v.play();
+    });
+  });
   // "Read more" only shows when a review is actually cut off. Checked again once fonts load and on resize.
   var clamps = document.querySelectorAll('.review blockquote.clamp');
   function checkClamps() {
