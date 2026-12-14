@@ -101,7 +101,7 @@
     .offer-card p { font-size: 14px; margin-bottom: 10px; }
   }
 
-  .approach { padding: 88px 0; }
+  .approach { background: var(--sand); padding: 88px 0; }
   .approach .grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 60px; align-items: center; }
   .approach .photo { aspect-ratio: 4/3; border-radius: 8px; background: #222; }
   .approach h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 14px; }
@@ -111,13 +111,13 @@
   .approach li { padding-left: 30px; position: relative; font-size: 15.5px; line-height: 1.6; color: var(--body); }
   .approach li::before { content: ""; position: absolute; left: 0; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--orange); }
   .approach li b { display: block; color: var(--ink); font-family: var(--head); font-weight: 700; font-size: 16.5px; }
-  .approach .call { background: var(--sand); border-left: 4px solid var(--orange); border-radius: 6px; padding: 18px 20px; }
+  .approach .call { background: var(--white); border-left: 4px solid var(--orange); border-radius: 6px; padding: 18px 20px; }
   .approach .call p { margin: 0; font-size: 15.5px; color: var(--body); }
   .approach .call strong { display: block; font-family: var(--head); font-size: 19px; color: var(--ink); margin-bottom: 4px; }
   .approach .call a.tel { color: var(--orange); font-weight: 700; text-decoration: none; white-space: nowrap; }
   .approach .call .meet { display: inline-block; margin-top: 8px; }
   @media (max-width: 780px) { .approach .grid { grid-template-columns: 1fr; gap: 28px; } .approach { padding: 64px 0; } }
-  .split { background: var(--sand); padding: 88px 0; }
+  .split { padding: 88px 0; }
   .split .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center; }
   .split .photo { aspect-ratio: 4/3; background: #222; border-radius: 8px; }
   .photo img, .loc-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -129,7 +129,7 @@
   @media (max-width: 780px) { .split .grid { grid-template-columns: 1fr; gap: 28px; } .split { padding: 64px 0; } }
 
   .sec-head { text-align: center; max-width: 780px; margin: 0 auto 40px; }
-  .reviews-sec { padding: 88px 0; }
+  .reviews-sec { background: var(--sand); padding: 88px 0; }
   .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .review { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 26px 24px 22px; margin: 0; display: flex; flex-direction: column; }
   .review .stars { color: var(--orange); letter-spacing: 2px; font-size: 16px; margin-bottom: 12px; }
@@ -311,7 +311,7 @@
 
   <section class="approach">
     <div class="container grid">
-      <div class="photo"><img src="/assets/photos/bondi-group-whiteboard-1600.webp" srcset="/assets/photos/bondi-group-whiteboard-800.webp 800w, /assets/photos/bondi-group-whiteboard-1600.webp 1600w" sizes="(max-width: 780px) 100vw, 540px" alt="Smiling Team One members with Yves and the workout whiteboard on Bondi Beach" loading="lazy"></div>
+      <div class="photo"><img src="/assets/photos/bondi-group-whiteboard-1100.webp" srcset="/assets/photos/bondi-group-whiteboard-600.webp 600w, /assets/photos/bondi-group-whiteboard-1100.webp 1100w" sizes="(max-width: 780px) 100vw, 540px" width="1100" height="825" alt="Smiling Team One members with Yves and the workout whiteboard on Bondi Beach" loading="lazy"></div>
       <div>
         <p class="eyebrow">Our approach</p>
         <h2>Whatever your age or fitness level.</h2>
