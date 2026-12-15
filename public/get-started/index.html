@@ -251,7 +251,7 @@
       <ol class="steps">
         <li><span class="num">1</span><h3>Fill in the form</h3><p>Complete the health and waiver form below. It takes about 5 minutes.</p></li>
         <li><span class="num">2</span><h3 id="gs-s2h">Buy the trial in Mindbody</h3><p id="gs-s2">Log in or create your free Mindbody account, then buy the $15 7-day trial.</p></li>
-        <li><span class="num">3</span><h3>Book your classes</h3><p id="gs-s3">Reserve your first class in the <a class="inline" href="https://get.mndbdy.ly/s1ud/urRZJo8ovs">Mindbody app</a> or on our timetable. Your 7 days start from your first class.</p></li>
+        <li><span class="num">3</span><h3 id="gs-s3h">Book your classes</h3><p id="gs-s3">Reserve your first class in the <a class="inline" href="https://get.mndbdy.ly/s1ud/urRZJo8ovs">Mindbody app</a> or on our timetable. Your 7 days start from your first class.</p></li>
       </ol>
       <p class="small" id="gs-small">Your trial runs for 7 days from your first class and is for new members only. <a class="inline" href="/sign-up/">See our memberships and prices →</a></p>
     </div>
@@ -511,7 +511,7 @@
     spring: { name: 'Bootcamp Spring Special', url: 'https://clients.mindbodyonline.com/classic/ws?studioid=188148&stype=41&sTG=22&prodId=10257' },
     easter: { name: 'Bootcamp Easter Special', url: 'https://clients.mindbodyonline.com/classic/ws?studioid=188148&stype=41&sTG=22&prodId=10257' },
     // Free event for friends of members (members book in Mindbody as usual). No Mindbody step.
-    christmas: { name: 'Christmas Workout 2026', free: true, date: '2026-12-19', place: 'Bondi Beach' }
+    christmas: { name: 'Christmas Workout 2026', free: true, date: '2026-12-19', place: 'Bondi Beach', photo: '/assets/photos/christmas-workout-bondi-1920.webp', alt: 'The Team One crew in Santa hats at a Christmas workout on Bondi Beach' }
   };
   var specialKey = (new URLSearchParams(location.search).get('special') || '').toLowerCase();
   var special = SPECIALS[specialKey];
@@ -537,6 +537,32 @@
       var sd = form.querySelector('[name="start_date"]'); if (sd) sd.value = special.date;
       var lc = form.querySelector('[name="location"]'); if (lc) lc.value = special.place;
       var sb = form.querySelector('button[type=submit]'); if (sb) sb.textContent = 'Register for the Christmas workout';
+      // Aimed at friends and new people: own photo, heading, facts, Bondi only, and only the waiver parts that apply to one free class.
+      setText('gs-h1', 'Christmas workout');
+      setText('gs-sub', 'Free for friends and new people. Come and train with the Team One crew before the Christmas break. All fitness levels welcome, just fill in the form below to register.');
+      setText('gs-s3h', 'Find us on the day');
+      setText('gs-small', 'Already a Team One member? Please book this class in the Mindbody app as usual.');
+      var hi = document.querySelector('.page-hero > img');
+      if (hi && special.photo) { hi.removeAttribute('srcset'); hi.src = special.photo; hi.alt = special.alt; hi.style.objectPosition = '50% 60%'; }
+      var tr = document.querySelector('.page-hero .trust'); if (tr) tr.style.display = 'none';
+      var gl = document.querySelector('.glance');
+      if (gl) {
+        gl.hidden = false; gl.style.display = '';
+        var facts = [['Free', 'For friends and new people'], ['Bondi Beach', 'Ramp 2, next to the skate park'], ['Sat 19 December', '8:00 to 8:45am'], ['All levels', 'Easier and harder options']];
+        gl.querySelectorAll('.item').forEach(function (it, i) { if (facts[i]) { it.querySelector('strong').textContent = facts[i][0]; it.querySelector('small').textContent = facts[i][1]; } });
+      }
+      [sd, lc].forEach(function (el) { var w = el && el.closest('div'); if (w) { w.hidden = true; w.style.display = 'none'; } });
+      var hf = form.querySelector('[name="how_found"]');
+      askFor['Family, friend or colleague'] = 'Who invited you? (optional)';
+      if (hf) { hf.value = 'Family, friend or colleague'; hf.dispatchEvent(new Event('change')); }
+      if (fMore) fMore.required = false;
+      var wv = document.getElementById('waiver');
+      if (wv) wv.querySelectorAll('h4').forEach(function (h) {
+        if (/^Reservations|^Shred/.test(h.textContent.trim())) {
+          var n = h.nextElementSibling; while (n && n.tagName !== 'H4') { var x = n.nextElementSibling; n.remove(); n = x; }
+          h.remove();
+        }
+      });
     }
   }
   // Adds name and contact details (no health answers) to the Members Tracker sheet.
