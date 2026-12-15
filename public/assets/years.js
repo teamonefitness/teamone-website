@@ -19,7 +19,7 @@
   d.className = 'xmas-strip';
   d.setAttribute('role', 'note');
   d.innerHTML = '<b>Christmas break:</b> last session is our Christmas workout, Sat 19 Dec, 8 to 8:45am' +
-    '<span class="dot">·</span><span class="l2">Classes are back <b>Monday 4 January</b>.</span>' +
-    '<span class="dot">·</span><a class="l2" href="/christmas-workout/">Bringing a friend? Register them free →</a>';
+    '<span class="dot">·</span><a class="l2" href="/christmas-workout/">Bringing a friend to it? Register them free →</a>' +
+    '<span class="dot">·</span><span class="l2">Classes are back <b>Monday 4 January</b>.</span>';
   document.body.insertBefore(d, document.body.firstChild);
 })();
