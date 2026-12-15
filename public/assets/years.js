@@ -12,13 +12,14 @@
   if (Date.now() >= END || !document.body) return;
   var css = document.createElement('style');
   css.textContent = '.xmas-strip{background:#F68E1F;color:#111;font-size:14.5px;line-height:1.45;text-align:center;padding:10px 16px;position:relative;z-index:21}' +
-    '.xmas-strip b{font-weight:700}.xmas-strip .dot{margin:0 8px;opacity:.6}' +
+    '.xmas-strip b{font-weight:700}.xmas-strip a{color:#111;font-weight:700;text-decoration:underline;text-underline-offset:2px}.xmas-strip .dot{margin:0 8px;opacity:.6}' +
     '@media(max-width:600px){.xmas-strip{font-size:13.5px;padding:9px 14px}.xmas-strip .dot{display:none}.xmas-strip .l2{display:block}}';
   document.head.appendChild(css);
   var d = document.createElement('div');
   d.className = 'xmas-strip';
   d.setAttribute('role', 'note');
   d.innerHTML = '<b>Christmas break:</b> last session is our Christmas workout, Sat 19 Dec, 8 to 8:45am' +
-    '<span class="dot">·</span><span class="l2">Classes are back <b>Monday 4 January</b>. Merry Christmas!</span>';
+    '<span class="dot">·</span><span class="l2">Classes are back <b>Monday 4 January</b>.</span>' +
+    '<span class="dot">·</span><a class="l2" href="/christmas-workout/">Bringing a friend? Register them free →</a>';
   document.body.insertBefore(d, document.body.firstChild);
 })();

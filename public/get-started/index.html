@@ -509,7 +509,9 @@
   // Changes the wording, tags the email subject, records the special in the tracker, and sends them to the special in Mindbody.
   var SPECIALS = {
     spring: { name: 'Bootcamp Spring Special', url: 'https://clients.mindbodyonline.com/classic/ws?studioid=188148&stype=41&sTG=22&prodId=10257' },
-    easter: { name: 'Bootcamp Easter Special', url: 'https://clients.mindbodyonline.com/classic/ws?studioid=188148&stype=41&sTG=22&prodId=10257' }
+    easter: { name: 'Bootcamp Easter Special', url: 'https://clients.mindbodyonline.com/classic/ws?studioid=188148&stype=41&sTG=22&prodId=10257' },
+    // Free event for friends of members (members book in Mindbody as usual). No Mindbody step.
+    christmas: { name: 'Christmas Workout 2026', free: true, date: '2026-12-19', place: 'Bondi Beach' }
   };
   var specialKey = (new URLSearchParams(location.search).get('special') || '').toLowerCase();
   var special = SPECIALS[specialKey];
@@ -524,8 +526,18 @@
     setText('gs-s2', 'Log in or create your free Mindbody account, then buy the ' + special.name + '.');
     setText('gs-s3', 'Reserve your first class in the Mindbody app or on our timetable.');
     setText('gs-small', 'For new customers only. Start your 3 weeks within 2 weeks of buying.');
-    document.querySelectorAll('.page-hero .btn-row, .glance').forEach(function (el) { el.hidden = true; });
+    document.querySelectorAll('.page-hero .btn-row, .glance').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
     document.title = special.name + ' | Health and waiver form | Team One Fitness';
+    if (special.free) {
+      setText('gs-sub', 'Bringing a friend to our free Christmas workout? They just fill in this form to register. Saturday 19 December, 8:00 to 8:45am, Bondi Beach.');
+      setText('gs-s2h', 'Come along on Saturday');
+      setText('gs-s2', 'Saturday 19 December, 8:00 to 8:45am, at Ramp 2, the south end of Bondi Beach next to the skate park.');
+      setText('gs-s3', 'Look for the Team One flag. Bring water and a towel.');
+      setText('gs-small', 'Free for friends and new people. Members, please book this class in Mindbody as usual.');
+      var sd = form.querySelector('[name="start_date"]'); if (sd) sd.value = special.date;
+      var lc = form.querySelector('[name="location"]'); if (lc) lc.value = special.place;
+      var sb = form.querySelector('button[type=submit]'); if (sb) sb.textContent = 'Register for the Christmas workout';
+    }
   }
   // Adds name and contact details (no health answers) to the Members Tracker sheet.
   var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyDDlUMG_jtpuM4mgqpJZeI52AqJ367mEBFtgBuOJ-yYTQcIzTVWCmEGQujt9SqJWNd/exec';
@@ -593,8 +605,13 @@
             '<p>We’ve received your form. Next, log in or create your Mindbody account and buy the ' + special.name + '. Then book your first class in the Mindbody app.</p>'
           : '<p class="eyebrow">Step 2</p><h3>Thanks! Now buy your trial in Mindbody.</h3>' +
             '<p>We’ve received your form. Next, log in or create your Mindbody account and buy the $15 7-day trial. Then book your first class in the Mindbody app. Your 7 days start from your first class.</p>';
-        msg.innerHTML +=
-          '<a class="btn" href="' + TRIAL_URL + '">Go to Mindbody</a>';
+        if (special && special.free) {
+          msg.innerHTML = '<p class="eyebrow">You’re registered</p><h3>See you at the Christmas workout!</h3>' +
+            '<p>Saturday 19 December, 8:00 to 8:45am, at Ramp 2, the south end of Bondi Beach next to the skate park. Look for the Team One flag, and bring water and a towel. Questions? Call Yves on 0424 245 578.</p>';
+        } else {
+          msg.innerHTML +=
+            '<a class="btn" href="' + TRIAL_URL + '">Go to Mindbody</a>';
+        }
         msg.style.display = 'block';
         msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
       })

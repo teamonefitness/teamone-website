@@ -1,3 +1,5 @@
+/christmas-workout/ /get-started/?special=christmas#form 302
+/christmas-workout /get-started/?special=christmas#form 302
 # Forwarding rules (301 = moved for good). Google passes ranking to the new address.
 /about/ /about/about-team-one-fitness/ 301
 /packages/ /sign-up/ 301
