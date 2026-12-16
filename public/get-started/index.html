@@ -553,9 +553,14 @@
       }
       [sd, lc].forEach(function (el) { var w = el && el.closest('div'); if (w) { w.hidden = true; w.style.display = 'none'; } });
       var hf = form.querySelector('[name="how_found"]');
-      askFor['Family, friend or colleague'] = 'Who invited you? (optional)';
-      if (hf) { hf.value = 'Family, friend or colleague'; hf.dispatchEvent(new Event('change')); }
-      if (fMore) fMore.required = false;
+      // The friend's name is compulsory for the Christmas workout, whatever "How did you find us?" says.
+      var keepFriend = function () {
+        fWrap.hidden = false; fMore.required = true;
+        fLab.textContent = 'Who is your friend in Team One? (their full name)';
+        var st = document.createElement('span'); st.className = 'star'; st.textContent = '*'; st.setAttribute('aria-hidden', 'true'); fLab.appendChild(st);
+      };
+      if (hf) { hf.value = 'Family, friend or colleague'; hf.dispatchEvent(new Event('change')); hf.addEventListener('change', keepFriend); }
+      keepFriend();
       var wv = document.getElementById('waiver');
       if (wv) wv.querySelectorAll('h4').forEach(function (h) {
         if (/^Reservations|^Shred/.test(h.textContent.trim())) {
